@@ -37,8 +37,8 @@ d.text((16,124),"LIVE FINAL  •  Reko Diq siege ends: 8 hostages dead  •  Ukr
 # KPI 7
 kpis=[("12+","Ukraine killed ¹"),("8","Reko hostages ²"),("1961","first since ³"),("123","drones ¹"),("7","Gambia candidates ⁴"),("1.15M","voters ⁴"),("5","tankers CLAIM ⁹")]
 for i,(v,l) in enumerate(kpis):
-    x=12+i*143; rr((x,158,x+135,214),(255,255,255),8,(210,195,170))
-    d.text((x+10,162),v,font=sans(25,True),fill=MAROON); text(x+10,194,l,sans(10,True),GREY,122,12,1)
+    x=12+i*143; rr((x,158,x+135,214),(46,38,44),8,(90,70,80))
+    d.text((x+10,162),v,font=sans(25,True),fill=GOLD); text(x+10,194,l,sans(10,True),CREAM,122,12,1)
 def scene(box,kind,sky):
     global d
     _orig=d; _ov=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(_ov)
@@ -88,13 +88,14 @@ def hero(box,num,kicker,title,body,why,src,status,kind,sky,accent):
     sw=int((x1-x0)*0.34); scene((x1-sw-10,y0+34,x1-10,y1-12),kind,sky)
     d.ellipse((x0+14,y0+10,x0+44,y0+40),fill=accent); d.text((x0+22 if num<10 else x0+18,y0+15),str(num),font=sans(16,True),fill=(255,255,255))
     d.text((x0+52,y0+14),kicker,font=sans(12,True),fill=accent)
-    y=text(x0+16,y0+44,title,serif(22),INK,(x1-x0)-sw-42,26,3)
+    y=text(x0+16,y0+44,title,serif(22 if x1-x0>600 else 19),INK,(x1-x0)-sw-42,26 if x1-x0>600 else 23,3)
     y=text(x0+16,y+2,body,sans(13),INK,(x1-x0)-sw-42,16,3)
     y=text(x0+16,y+4,"WHY IT MATTERS: "+why,sans(11,True),MAROON,(x1-x0)-sw-42,14,2)
     pill(x0+16,y1-28,src,NAVY); pill(x0+16+d.textlength(src,font=sans(11,True))+28,y1-28,status,TEAL if status!="CLAIM" else RED)
 hero((12,222,1012,392),1,"PAKISTAN • SECURITY","Reko Diq siege ends: 8 hostages dead","Eight hostages and a soldier died; 7 gunmen killed, 1,000+ evacuated.","Mining-site violence at evacuation scale.","Reuters","CONFIRMED","siege",(250,205,150),MAROON)
 hero((12,400,506,572),2,"UKRAINE • WAR","Russian strikes kill 12+","123 drones, 25 missiles; Kaniv road shut, power cuts.","Winter energy pressure.","AP","CONFIRMED","strike",(170,195,225),NAVY)
 hero((518,400,1012,572),3,"USA • JUSTICE","Fort Hood gunman executed","Nidal Hasan, 19:17 UTC; first since 1961, killed 13 in 2009.","Long legal saga ends.","AP","OFFICIAL","fort",(245,220,175),TEAL)
+d.rectangle((0,576,W,924),fill=(196,214,205))
 cards=[
 (4,"GAMBIA • VOTE","Marble vote: Barrow seeks 3rd term","1.15M voters, 7 candidates; polls close 17:00 UTC.","Reuters","CONFIRMED","vote",(190,220,240)),
 (5,"SAUDI • DEFENCE","Houthi missile downed over Riyadh","Intercepted for a 3rd night, officials reported.","AFP","REPORTED","missile",(250,215,170)),
@@ -119,8 +120,8 @@ for i,c in enumerate(cards):
     pill(x+404,y+8,src,NAVY); pill(x+404,y+34,status,TEAL if status!="CLAIM" else RED)
 # peta utuh kiri-bawah pin 1-13
 mx0,my0,mx1,my1=12,928,500,1408
-rr((mx0,my0,mx1,my1),(205,228,240),10,(150,175,195),2)
-d.text((mx0+14,my0+8),"WORLD MAP — pictured stories 1-13",font=sans(14,True),fill=NAVY)
+rr((mx0,my0,mx1,my1),(24,42,66),10,(60,90,120),2)
+d.text((mx0+14,my0+8),"WORLD MAP — pictured stories 1-13",font=sans(14,True),fill=CREAM)
 def XY(lon,lat): return (mx0+14+(lon+180)/360*460,my0+58+(78-lat)*1.95)
 def P(pts,fill=(120,165,105)): d.polygon([XY(a,b) for a,b in pts],fill=fill,outline=(80,115,75))
 P([(-168,66),(-140,70),(-125,72),(-110,68),(-95,69),(-85,66),(-80,73),(-75,62),(-65,50),(-70,44),(-76,35),(-81,26),(-84,30),(-90,21),(-97,16),(-105,20),(-114,29),(-122,37),(-124,46),(-132,56),(-152,60),(-165,60)])
@@ -137,7 +138,7 @@ for n,px,py in pins:
 rr((mx0+14,my1-92,mx1-14,my1-40),(255,255,255),8)
 d.text((mx0+24,my1-86),"TIMELINE (UTC)",font=sans(12,True),fill=MAROON)
 d.text((mx0+24,my1-66),"03:59 Tianwen-2  •  17:00 Gambia polls close  •  19:17 Fort Hood",font=sans(12,True),fill=INK)
-d.text((mx0+14,my1-28),"Pins = card numbers  •  6 continents covered",font=sans(12,True),fill=NAVY)
+d.text((mx0+14,my1-28),"Pins = card numbers  •  6 continents covered",font=sans(12,True),fill=CREAM)
 # ALSO gelap kanan-bawah, sumber kanan, 22 item => total 35
 also=[
 ("Greece cyberattack hits tax portal","BBC"),("Bolivia diesel strike spreads","Reuters"),("Uganda bus crash kills 10","AFP"),
