@@ -1,6 +1,8 @@
 # Saturday 5 December 2026: 35 dated, sourced stories, 6 continents, 13 drawn scenes, map, date check
 
-[![make.fun bounty](https://make.fun/badge.svg)](https://make.fun/bounty/news-image-20261205)
+[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/akbare12/news05-v2-b85/rank.svg)](https://make.fun/bounty/news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/akbare12/news05-v2-b85/reward.svg)](https://make.fun/bounty/news-image-20261205)
 
 A one-page news edition for Saturday 5 December 2026: 35 dated, sourced
 stories across 6 continents, 13 drawn scenes, a whole-world map with pins
